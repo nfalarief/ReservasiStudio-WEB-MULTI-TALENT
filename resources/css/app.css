@@ -1,0 +1,88 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/plus-jakarta-sans';
+@theme{--font-sans:'Plus Jakarta Sans Variable',sans-serif;--color-ink:#211830;--color-brand:#bf175e}
+@layer base{
+body{@apply bg-[#fff7fb] text-ink text-sm antialiased}
+button,summary{@apply cursor-pointer}
+button:disabled{@apply opacity-40 cursor-not-allowed}
+input:not([type=checkbox]),select,textarea{@apply bg-white text-ink px-3 py-3 border border-slate-200 rounded-xl w-full min-w-0 outline-brand focus:border-pink-400}
+label{@apply grid gap-2 text-xs font-semibold text-slate-600}
+h1{@apply font-extrabold text-3xl tracking-tight}
+h2{@apply font-bold text-xl tracking-tight}
+h3{@apply font-bold text-base}
+small{@apply text-slate-500 text-xs}
+svg.lucide{@apply size-[18px] shrink-0}
+}
+@layer components{
+.wrap{@apply max-w-[1220px] mx-auto px-5 md:px-10}
+.btn,.soft,.nav{@apply inline-flex items-center justify-center gap-2 font-bold rounded-xl px-4 py-3 transition}
+.btn{@apply bg-brand text-white hover:bg-pink-800 shadow-sm shadow-pink-900/15}
+.soft{@apply bg-pink-50 text-pink-700 hover:bg-pink-100}
+.nav{@apply hover:text-brand}
+.box{@apply bg-white border border-pink-100 shadow-sm shadow-pink-950/5 rounded-2xl p-5 space-y-4 min-w-0}
+.row{@apply flex flex-wrap items-center gap-3}
+.gridform{@apply grid gap-3 sm:grid-cols-2 items-end}
+.tag{@apply inline-flex text-xs font-semibold rounded-lg px-2.5 py-1.5 bg-pink-50 text-pink-900}
+.eyebrow{@apply text-[11px] uppercase font-extrabold tracking-[.17em] text-brand}
+}
+[x-cloak]{display:none!important}
+::selection { background:#ffc3df; color:#33172d }
+input[type=checkbox] { accent-color:var(--color-brand) }
+.hero {
+    isolation:isolate;
+    background:
+        radial-gradient(ellipse at 75% 0%,#fff4fb99,transparent 46%),
+        linear-gradient(113deg,#ffe4eb 5%,#ffc9e1 48%,#ff9cca 70%,#be9bf8);
+}
+.vinyl {
+    position:absolute;
+    width:43%;
+    aspect-ratio:1;
+    right:4%;
+    top:8%;
+    transform:rotate(-19deg);
+    border-radius:50%;
+    border:3px solid #ffdfed99;
+    box-shadow:0 0 0 1px #bd226577,0 24px 45px #86104550,inset 0 0 18px #ac164f55;
+    background:
+        repeating-radial-gradient(circle,#9b0a491f 0 1px,#fff7fc22 1px 2px,transparent 2px 4px),
+        radial-gradient(circle,transparent 42%,#98144b33 42.4%,transparent 43% 54%,#98144b33 54.4%,transparent 55%),
+        conic-gradient(#ea448e,#ff9dc9 13%,#ffdeef 18%,#fa70ae 27%,#d82b78 43%,#ff89be 57%,#ffdeef 68%,#fa6ca8 74%,#da2a75 90%,#ea448e);
+}
+.vinyl::before {
+    content:'';
+    position:absolute;
+    inset:32%;
+    border-radius:50%;
+    background:radial-gradient(circle,#ffd8ec 5%,#100e22 5.5% 8%,transparent 8.5% 62%,#ffbcd85e 63%,transparent 64%),linear-gradient(35deg,#17162f,#432442);
+    box-shadow:0 0 0 8px #d81e6f66,0 0 0 9px #fff5;
+}
+.vinyl::after {
+    content:'STUDIOSYNC';
+    position:absolute;
+    top:38%;
+    width:100%;
+    text-align:center;
+    font-size:clamp(7px,1vw,13px);
+    color:#ffdaec;
+    letter-spacing:.14em;
+    font-weight:900;
+}
+.glints { position:absolute; width:54%; top:4%; right:0; pointer-events:none }
+.studio-sidebar { background:linear-gradient(150deg,#241c3b 45%,#522342) }
+#studio a:has(svg[viewBox="0 0 400 175"]) { border-color:#f6dae8 }
+@media (max-width: 900px) {
+    .vinyl { right:-11%; width:55%; top:14% }
+    .glints { right:-8% }
+}
+@media (max-width: 640px) {
+    .hero { padding-top:2rem; padding-bottom:8.5rem }
+    .hero p:last-child { max-width:73%; font-size:.875rem; line-height:1.6 }
+    .vinyl { width:68%; top:auto; bottom:-12%; right:-37%; z-index:-1 }
+    .glints { top:auto; bottom:27%; right:-24%; width:65% }
+}
+@media (641px <= width < 1024px) {
+    .hero p:last-child { max-width:min(54%, 20rem) }
+    .hero h1 { font-size:clamp(2rem,5.3vw,2.8rem) }
+    .vinyl { right:-12%; width:53% }
+}
